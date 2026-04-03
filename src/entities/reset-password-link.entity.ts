@@ -3,23 +3,23 @@ import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeor
 @Entity()
 export class ResetPasswordLink{
     @PrimaryGeneratedColumn()
-    id:number;
+    id!:number;
 
     @Column({nullable:false,})
-    email:string
+    email!:string
 
     @Column({length:64})
-    token:string
+    token!:string
 
     @Column({length:125,unique:true,nullable:false})
-    resetUrl:string
+    resetUrl!:string
 
     @Column({default:false})
-    isUsed:boolean
+    isUsed!:boolean
 
     @Column({type:'timestamp'})
-    expireAt:Date
+    expireAt!:Date
     
     @CreateDateColumn({type:'timestamp',precision:0,default:()=>'CURRENT_TIMESTAMP'})
-    createdAt:Date
+    createdAt!:Date
 }

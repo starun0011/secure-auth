@@ -4,20 +4,20 @@ import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeor
 export class LoginAttempts {
 
     @PrimaryGeneratedColumn()
-    id: number
+    id!: number
 
     @Column({ length: 45, nullable: false })
-    ip: string
+    ip!: string
 
     @Column({ default: 1, type: 'smallint' })
-    attempts: number
+    attempts!: number
 
     @Column({ default: false, type: 'boolean' })
-    isBlocked: boolean
+    isBlocked!: boolean
 
     @Column({ type: 'boolean', default: false })
-    isDeleted: boolean
+    isDeleted!: boolean
 
     @CreateDateColumn({ type: 'timestamp', precision: 0, default: () => 'CURRENT_TIMESTAMP', })
-    createdAt: Date
+    createdAt!: Date
 }

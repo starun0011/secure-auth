@@ -4,17 +4,17 @@ import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeor
 export class User {
 
     @PrimaryGeneratedColumn()
-    id: number;
+    id!: number;
 
     @Column({ unique: true, nullable: false })
-    email: string;
+    email!: string;
 
     @Column({nullable: false })
-    password: string;
+    password!: string;
 
     @Column({ length: 64, unique: true, nullable: false })
-    key: string;
+    key!: string;
 
     @CreateDateColumn({type:'timestamp', precision:0, default: ()=> 'CURRENT_TIMESTAMP'})
-    createdAt:Date
+    createdAt!:Date
 }
